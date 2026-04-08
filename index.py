@@ -11,11 +11,11 @@ reader = easyocr.Reader(['en'])
 # Open video
 cap = cv2.VideoCapture("input/input_video.mp4")
 
-# Get video width & height
+# video width & height
 frame_width = int(cap.get(3))
 frame_height = int(cap.get(4))
 
-# Video writer (IMPORTANT FIX)
+# Video writer 
 fourcc = cv2.VideoWriter_fourcc(*'XVID')
 out = cv2.VideoWriter('output/output_video.avi', fourcc, 20.0, (frame_width, frame_height))
 
@@ -35,17 +35,17 @@ while cap.isOpened():
 
             x1, y1, x2, y2 = map(int, box.xyxy[0])
 
-            # =========================
-            # 🚫 HELMET DETECTION LOGIC
-            # =========================
+            
+            #  HELMET DETECTION LOGIC
+           
             if label == "person":
                 cv2.rectangle(frame, (x1,y1), (x2,y2), (0,0,255), 2)
                 cv2.putText(frame, "No Helmet", (x1,y1-10),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0,0,255), 2)
 
-            # =========================
-            # 🚗 NUMBER PLATE LOGIC
-            # =========================
+            
+            # NUMBER PLATE LOGIC
+            
             if label == "motorcycle":
                 cv2.rectangle(frame, (x1,y1), (x2,y2), (255,0,0), 2)
                 cv2.putText(frame, "Bike", (x1,y1-10),
